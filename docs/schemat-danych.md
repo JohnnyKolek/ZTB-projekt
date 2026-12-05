@@ -83,6 +83,8 @@ W MongoDB indeksy odpowiadające PK są w `schema.js` (nazwy `pk_*`), bo bez nic
 
 ## Model dokumentowy (MongoDB)
 
+![Model dokumentowy w MongoDB: kolekcje i pola odwołań](img/mongodb-model-dokumentowy.png)
+
 12 kolekcji. Każdy dokument ma `_id` równy `id` z SQL (pole `id` jest dodatkowo powtórzone, tak jak zapisuje je generator).
 
 | Relacja w ERD | MongoDB | Dlaczego |
@@ -100,6 +102,8 @@ Walidatory `$jsonSchema` (`validationLevel: strict`, `validationAction: error`) 
 Liczba pozycji zamówień w MongoDB to suma długości `orders.items` (nie ma kolekcji `order_items`). Scenariusze na „pojedynczej pozycji” w MongoDB działają przez `orders.items` (`$elemMatch`, `items.$`, `$pull`/`$push`).
 
 ## Model grafowy (Neo4j)
+
+![Model grafowy w Neo4j: etykiety węzłów i typy relacji](img/neo4j-model-grafowy.png)
 
 10 etykiet węzłów (tabele z własnym `id`) i 13 typów relacji. Tabele łączące i `order_items` stają się relacjami z właściwościami.
 
@@ -120,6 +124,8 @@ Liczba pozycji zamówień w MongoDB to suma długości `orders.items` (nie ma ko
 - `attributes` jest tekstem JSON (Neo4j nie ma zagnieżdżonych map we właściwościach).
 - Daty to `DATETIME` w UTC.
 - Ograniczenia (`constraints.cypher`): unikalność `id` na każdej etykiecie, `User.email`, `Product.sku` i `CONTAINS.id` (to PK `order_items`). Community Edition nie ma ograniczeń istnienia, typu ani klucza (tylko Enterprise), więc wymagane pola pilnuje generator/aplikacja.
+
+Opis obu modeli z tabelami odwołań i przykładowym dokumentem zamówienia: [modele-danych-neo4j-mongodb.pdf](modele-danych-neo4j-mongodb.pdf).
 
 ## Równoważne operacje DELETE
 

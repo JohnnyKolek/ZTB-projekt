@@ -51,6 +51,18 @@ docs/               dokumentacja, sprawozdanie, diagramy, prezentacja
 - [docs/scenariusze.md](docs/scenariusze.md) – **propozycja** 24 scenariuszy CRUD (po 6 na operację) do wyboru i poprawek przed etapem 4
 - [Record_generation/README.md](Record_generation/README.md) – opis generatora i formatów plików
 
+## Diagramy modeli danych
+
+Model dokumentowy w MongoDB (kolekcje i pola odwołań):
+
+![Model dokumentowy w MongoDB](docs/img/mongodb-model-dokumentowy.png)
+
+Model grafowy w Neo4j (etykiety węzłów i typy relacji):
+
+![Model grafowy w Neo4j](docs/img/neo4j-model-grafowy.png)
+
+Opis obu modeli z tabelami odwołań i przykładowym dokumentem: [docs/modele-danych-neo4j-mongodb.pdf](docs/modele-danych-neo4j-mongodb.pdf). Mapowanie wszystkich tabel jest w [docs/schemat-danych.md](docs/schemat-danych.md).
+
 ## Wymagania
 
 - Docker z Compose v2 (`docker compose version`)
