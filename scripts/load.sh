@@ -30,6 +30,9 @@
 # Baza zostaje po wszystkim uruchomiona z załadowanym zbiorem (wariant indeksów: none).
 
 set -euo pipefail
+
+# Git Bash must pass container paths to the Windows Docker client verbatim.
+export MSYS_NO_PATHCONV=1
 export MSYS_NO_PATHCONV=1   # Git Bash: nie przerabiaj /data-import/... na ścieżki Windows
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

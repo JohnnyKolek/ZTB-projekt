@@ -1,0 +1,1 @@
+{"databases":["postgres","mariadb","mongodb","neo4j"],"dataset":"100k","indexes":["none","fk","full"],"scenarios":["C1","C2","C3","C4","C5","C6","R1","R2","R3","R4","R5","R6","U1","U2","U3","U4","U5","U6","D1","D2","D3","D4","D5","D6"]}

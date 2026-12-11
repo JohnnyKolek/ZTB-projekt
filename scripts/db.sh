@@ -22,6 +22,9 @@
 
 set -euo pipefail
 
+# Git Bash must pass container paths to the Windows Docker client verbatim.
+export MSYS_NO_PATHCONV=1
+
 DBS=(postgres mariadb mongodb neo4j)
 SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
 INFRA_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../infra" && pwd)"

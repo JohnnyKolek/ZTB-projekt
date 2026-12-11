@@ -13,7 +13,7 @@
 | 1 | Infrastruktura: Docker Compose, konfiguracje baz z równymi limitami, `scripts/db.sh`, test dymny | gotowe |
 | 2 | Schemat danych w 4 bazach, mapowanie modeli, warianty indeksów `none` / `fk` / `full` | gotowe |
 | 3 | Generator zbiorów (`scripts/generate.sh`), ładowanie z pomiarem czasu (`scripts/load.sh`) | gotowe (powtórzenia 3× przeniesione do etapu 5) |
-| 4 | Scenariusze CRUD i runner w Spring Boocie (`benchmark/`) | w toku: [propozycja scenariuszy](docs/scenariusze.md) do uzgodnienia |
+| 4 | Scenariusze CRUD i runner w Spring Boocie (`benchmark/`) | [API i 24 scenariusze na czterech silnikach](benchmark/README.md) |
 | 5 | Pomiary: wszystkie scenariusze × bazy × rozmiary × warianty indeksów, ładowanie 3× (mediana) | do zrobienia |
 | 6 | Wizualizacja wyników (`dashboard/`), sprawozdanie i prezentacja | do zrobienia |
 
@@ -48,7 +48,7 @@ docs/               dokumentacja, sprawozdanie, diagramy, prezentacja
 
 - [docs/schemat-danych.md](docs/schemat-danych.md) – schemat w 4 bazach, mapowanie tabel na kolekcje i graf, warianty indeksów, kolejność przygotowania bazy
 - [docs/ladowanie-danych.md](docs/ladowanie-danych.md) – generowanie zbiorów, ładowanie, znaczenie kolumn w `results/load-times.csv`
-- [docs/scenariusze.md](docs/scenariusze.md) – **propozycja** 24 scenariuszy CRUD (po 6 na operację) do wyboru i poprawek przed etapem 4
+- [benchmark/README.md](benchmark/README.md) – uruchamianie runnera CRUD, API i format wyników etapu 4
 - [Record_generation/README.md](Record_generation/README.md) – opis generatora i formatów plików
 
 ## Diagramy modeli danych
