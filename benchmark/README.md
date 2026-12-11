@@ -8,40 +8,6 @@ Runner wywołuje skrypty generowania, ładowania i zmiany indeksów. Ładowanie 
 dane w kontenerach projektu ZTBD. Podczas serii nie uruchamiaj ręcznie poleceń,
 które zmieniają te same kontenery lub zbiory.
 
-## Windows z PowerShellem i Git Bash
-
-Uruchom Docker Desktop. W PowerShellu przejdź do katalogu głównego projektu i
-sprawdź dostępność narzędzi.
-
-```powershell
-java -version
-mvn -version
-python --version
-docker compose version
-docker info --format '{{.ServerVersion}}'
-```
-
-Jeśli Maven nie znajduje Javy, ustaw `JAVA_HOME` na katalog JDK. Przykład
-dla JDK dostępnego na komputerze użytym do implementacji:
-
-```powershell
-$env:JAVA_HOME = "$env:USERPROFILE\.jdks\openjdk-23.0.1"
-$env:Path = "$env:JAVA_HOME\bin;$env:Path"
-```
-
-Ustaw ścieżkę do Git Bash. Jeśli `python` wskazuje tylko skrót Microsoft Store,
-ustaw też ścieżkę do działającego Pythona 3.10+. Możesz wykorzystać interpreter
-dostarczony z tym środowiskiem Codex, jeśli ścieżka istnieje:
-
-```powershell
-$env:BENCHMARK_BASH = 'C:\Program Files\Git\bin\bash.exe'
-$env:BENCHMARK_PYTHON = "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
-```
-
-Aby zmienić porty baz, skopiuj plik `infra/.env.example` do `infra/.env`
-i edytuj go przed startem. Skrypty utworzą go same, jeśli plik jeszcze nie istnieje.
-API nasłuchuje domyślnie na `127.0.0.1:8080`. Port można zmienić przez
-`BENCHMARK_PORT`.
 
 ## API
 
@@ -108,3 +74,13 @@ dla U3 i D6. R6 liczy zamówienie pasujące do produktu wejściowego raz, zgodni
 z zapytaniem MongoDB z PDF-a. U5 sumuje ilości danego produktu w zamówieniu.
 Wykorzystanie wirtualnego indeksu koloru w pełnym wariancie MariaDB należy
 potwierdzić przez EXPLAIN w etapie analizy planów.
+
+## Opcjonalny wariant modelu Neo4j
+
+Kolor można zapisać jako osobną właściwość `color` na węzłach `:Product`.
+Import oraz scenariusze C4 i U3 powinny wtedy utrzymywać zgodność tej
+właściwości z polem `color` w JSON-ie. Scenariusze R5 i D6 mogłyby filtrować
+przez `p.color = $color` i korzystać z indeksu zakresowego na
+`:Product(color)` w wariancie `full`. Po sprawdzeniu równoważności wyników
+można włączyć R5 dla Neo4j do porównania sum kontrolnych. Wyniki pomiarów
+dla tego wariantu warto oznaczyć w raporcie jako osobny model danych.
