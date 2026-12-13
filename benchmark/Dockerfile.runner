@@ -1,0 +1,11 @@
+# Obraz do uruchamiania runnera wewnątrz Docker Desktop (patrz benchmark/run-docker.sh).
+# Z Windows przez przekierowane porty Docker Desktop każde większe zapytanie
+# dostawało ok. 40 ms opóźnienia (Nagle/delayed ACK). Z kontenera z --network host
+# tego artefaktu nie ma.
+# Java uruchamia jar zbudowany na hoście, a docker CLI z wtyczką compose
+# obsługuje scripts/*.sh przez zamontowany /var/run/docker.sock.
+FROM docker:29-cli AS cli
+
+FROM eclipse-temurin:21-jre
+COPY --from=cli /usr/local/bin/docker /usr/local/bin/docker
+COPY --from=cli /usr/local/libexec/docker/cli-plugins/docker-compose /usr/local/libexec/docker/cli-plugins/docker-compose

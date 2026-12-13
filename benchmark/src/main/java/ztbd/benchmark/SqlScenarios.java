@@ -19,7 +19,7 @@ final class SqlScenarios implements ScenarioEngine {
                 : setting(settings, "MARIADB_PORT", "3306");
         String scheme = postgres ? "postgresql" : "mariadb";
         String name = setting(settings, "DB_NAME", "ecommerce");
-        String batchOption = postgres ? "reWriteBatchedInserts=true" : "useBulkStmts=true";
+        String batchOption = postgres ? "reWriteBatchedInserts=true" : "useBulkStmts=false";
         connection = DriverManager.getConnection("jdbc:" + scheme + "://127.0.0.1:" + port + "/" + name + "?" + batchOption,
                 setting(settings, "DB_USER", "bench"), setting(settings, "DB_PASSWORD", "bench_pass"));
     }

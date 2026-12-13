@@ -54,6 +54,26 @@ bash benchmark/run.sh
 Skrypt domyślnie używa `benchmark/example-run.json`. Opcjonalnie przyjmuje
 ścieżkę do innego pliku ze zleceniem.
 
+## Uruchomienie z kontenera (zalecane na Windows z Docker Desktop)
+
+Z Windows połączenia do baz idą przez przekierowane porty Docker Desktop. Tam
+każde zapytanie większe niż ok. 900 B (np. długi potok MongoDB) albo paczka
+`useBulkStmts` w MariaDB dostawało stałe ~40 ms opóźnienia TCP (Nagle/delayed
+ACK), niezależnie od pracy serwera. Dlatego do pomiarów uruchamiaj runner
+w kontenerze z `--network host`. Z Git Bash, z katalogu głównego:
+
+```bash
+bash benchmark/run-docker.sh results/runs/<zlecenie>.json
+```
+
+Skrypt buduje jar Mavenem na hoście i obraz `ztbd-runner` z
+`benchmark/Dockerfile.runner` (Java 21 + docker CLI z compose). Potem uruchamia
+runner z zamontowanym `/var/run/docker.sock` i repozytorium pod ścieżką Docker
+Desktop (`/run/desktop/mnt/host/c/...`). Dzięki temu `scripts/*.sh` tworzą bazy
+z tymi samymi bind mountami co przy starcie z Windows. Plik zlecenia musi leżeć
+w repozytorium. Generator danych (Python) nie jest wtedy dostępny, więc zbiory
+w `data/` trzeba wygenerować wcześniej na hoście (`bash scripts/generate.sh`).
+
 ## Pomiary i pliki
 
 Każde zlecenie zapisuje pliki do `results/runs/<id>/`:
