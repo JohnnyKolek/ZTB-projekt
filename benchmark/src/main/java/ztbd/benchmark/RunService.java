@@ -212,10 +212,13 @@ final class RunService {
         int number = 0;
         try {
             log(run, run.current() + " warm-up");
-            trial(engine, scenario, params);
+            Trial warmUp = trial(engine, scenario, params);
+            log(run, run.current() + " warm-up done: " + decimal(warmUp.ms()) + " ms (not recorded)");
             List<Trial> samples = new ArrayList<>();
             for (number = 1; number <= REPEATS; number++) {
                 Trial trial = trial(engine, scenario, params);
+                log(run, run.current() + " trial " + number + "/" + REPEATS + ": " + decimal(trial.ms()) + " ms, "
+                        + decimal(trial.ms() / params.size()) + " ms/op");
                 append(run, prefix + number + "," + params.size() + "," + decimal(trial.ms()) + ","
                         + decimal(trial.ms() / params.size()) + "," + decimal(1000 * params.size() / trial.ms())
                         + ",,,ok," + trial.checksum());
@@ -233,6 +236,7 @@ final class RunService {
                     .sum() / (samples.size() - 1);
             append(run, prefix + "summary," + params.size() + ",,,,"
                     + decimal(mean) + "," + decimal(Math.sqrt(variance)) + ",ok,");
+            log(run, run.current() + " summary: mean " + decimal(mean) + " ms/op, sd " + decimal(Math.sqrt(variance)));
             return false;
         } catch (Exception error) {
             if (!isTimeout(error)) {
